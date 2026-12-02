@@ -1,0 +1,2 @@
+This page bundles @lark-base-open/js-sdk 1.0.2 (ISC License) from npm.
+It contains no data and no keys. It only reads the Lark Base it is opened in, with the viewer's own Lark permission.

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>顧客タイムライン</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <b>顧客タイムライン</b>
+    <span class="sp"></span>
+    <span class="pill" id="loaded">読み込み中…</span>
+    <button type="button" class="pill btn" id="reload" title="読み込み直す">↻</button>
+  </header>
+  <div class="cols">
+    <aside class="clist">
+      <input id="q" type="search" placeholder="顧客名で探す" autocomplete="off">
+      <div id="customers" role="listbox" aria-label="顧客"></div>
+      <p class="legend">数字＝お客様と最後に連絡してからの日数<br><span class="d-mid">8〜13日</span>　<span class="d-warn">14日以上</span></p>
+    </aside>
+    <main class="tlwrap">
+      <div class="chips" id="kinds"></div>
+      <div class="tl" id="tl"><p class="empty">左で顧客を選んでください</p></div>
+    </main>
+    <aside class="ask">
+      <div class="hd">質問する（GWork のアシスタント）</div>
+      <div class="body">
+        <p>GWork を開き、「もっと見る」→「顧客進捗アシスタント」で聞いてください。答えには出どころ（原本）が付きます。</p>
+        <p class="ex">例：「<span id="exname">この顧客</span>に先月何を送った？」</p>
+        <p class="ex">例：「14日以上止まっている顧客は？」</p>
+        <p class="note">この画面は見るだけです。記録を直すときもアシスタントに頼んでください。</p>
+      </div>
+    </aside>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
