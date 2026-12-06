@@ -1,20 +1,23 @@
 :root{
   --bg:#ffffff; --panel:#f6f7f9; --line:#e3e6eb; --text:#1f2329; --muted:#646a73;
   --accent:#3370ff; --accent-soft:#e1eaff;
-  --mail:#245bdb; --mail-bg:#e1eaff;
-  --meet:#b26a00; --meet-bg:#fdefd3;
-  --lark:#1a7f4b; --lark-bg:#d9f5e5;
-  --manual:#646a73; --manual-bg:#eceef1;
+  /* タグの色（2026-12-06）：お客様とのやり取り＝色つき、社内だけ＝灰色・紫 */
+  --visit:#712b13; --visit-bg:#faece7; --online:#633806; --online-bg:#faeeda;
+  --phone:#72243e; --phone-bg:#fbeaf0; --mail:#0c447c; --mail-bg:#e6f1fb;
+  --send:#085041; --send-bg:#e1f5ee; --deal:#791f1f; --deal-bg:#fcebeb;
+  --internal:#444441; --internal-bg:#ecebe5; --lark:#3c3489; --lark-bg:#eeedfe;
+  --memo:#5f5e5a; --memo-bg:#f1efe8;
   --ai:#7a35c9; --ai-bg:#efe3fb;
   --mid:#c77700; --warn:#d83931;
 }
 body.dark{
   --bg:#17191d; --panel:#1f2227; --line:#2e3238; --text:#e8eaed; --muted:#9aa0a8;
   --accent:#6d9bff; --accent-soft:#22314f;
-  --mail:#8fb2ff; --mail-bg:#22314f;
-  --meet:#ffc46b; --meet-bg:#3a2e17;
-  --lark:#6fdc9e; --lark-bg:#17352a;
-  --manual:#b8bdc5; --manual-bg:#2a2e34;
+  --visit:#f5c4b3; --visit-bg:#4a1b0c; --online:#fac775; --online-bg:#412402;
+  --phone:#f4c0d1; --phone-bg:#4b1528; --mail:#b5d4f4; --mail-bg:#042c53;
+  --send:#9fe1cb; --send-bg:#04342c; --deal:#f7c1c1; --deal-bg:#501313;
+  --internal:#d3d1c7; --internal-bg:#2c2c2a; --lark:#cecbf6; --lark-bg:#26215c;
+  --memo:#b4b2a9; --memo-bg:#2a2a28;
   --ai:#c99bff; --ai-bg:#33264a;
   --mid:#ffb347; --warn:#ff7b72;
 }
@@ -47,17 +50,28 @@ body{background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMa
 .chip .n{color:var(--muted);font-size:12px;margin-left:4px}
 .tl{flex:1;overflow:auto;padding:2px 4px 20px 2px}
 .empty{color:var(--muted);padding:20px 4px}
-.ev{position:relative;padding:0 0 18px 30px}
-.ev::before{content:"";position:absolute;left:8px;top:16px;bottom:-4px;width:2px;background:var(--line)}
+.ev{position:relative;padding:0 0 18px 34px}
+.ev::before{content:"";position:absolute;left:7px;top:26px;bottom:-4px;width:4px;border-radius:2px;background:var(--kc);opacity:.45}
 .ev:last-child::before{display:none}
-.ev .dot{position:absolute;left:1px;top:4px;width:16px;height:16px;border:2px solid var(--accent);border-radius:50%;background:var(--bg)}
+.ev .dot{position:absolute;left:-3px;top:0;width:24px;height:24px;border:2px solid var(--kc,var(--accent));border-radius:50%;background:var(--bg);font-size:12px;line-height:20px;text-align:center}
+.ev{--kc:var(--accent);--kbg:transparent}
+.ev.k-visit{--kc:var(--visit)} .ev.k-online{--kc:var(--online)} .ev.k-phone{--kc:var(--phone)} .ev.k-mail{--kc:var(--mail)}
+.ev.k-send{--kc:var(--send)} .ev.k-deal{--kc:var(--deal)} .ev.k-internal{--kc:var(--internal)} .ev.k-lark{--kc:var(--lark)} .ev.k-memo{--kc:var(--memo)}
 .ev .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--muted);font-size:13px}
 .ev .dt{color:var(--text);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
 .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
-.t-メール{color:var(--mail);background:var(--mail-bg)}
-.t-打ち合わせ{color:var(--meet);background:var(--meet-bg)}
-.t-Lark{color:var(--lark);background:var(--lark-bg)}
-.t-手入力{color:var(--manual);background:var(--manual-bg)}
+.t-visit,.chip.c-visit .n{color:var(--visit);background:var(--visit-bg)}
+.t-online,.chip.c-online .n{color:var(--online);background:var(--online-bg)}
+.t-phone,.chip.c-phone .n{color:var(--phone);background:var(--phone-bg)}
+.t-mail,.chip.c-mail .n{color:var(--mail);background:var(--mail-bg)}
+.t-send,.chip.c-send .n{color:var(--send);background:var(--send-bg)}
+.t-deal,.chip.c-deal .n{color:var(--deal);background:var(--deal-bg)}
+.t-internal,.chip.c-internal .n{color:var(--internal);background:var(--internal-bg)}
+.t-lark,.chip.c-lark .n{color:var(--lark);background:var(--lark-bg)}
+.t-memo,.chip.c-memo .n{color:var(--memo);background:var(--memo-bg)}
+.chip .n{border-radius:999px;padding:0 6px}
+.chip.gsep{margin-right:10px}
+.ev .who{color:var(--muted)}
 .t-ai{color:var(--ai);background:var(--ai-bg)}
 .ev .ttl{font-weight:700;font-size:15px;margin:3px 0 4px}
 .ev .foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -81,4 +95,35 @@ body{background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMa
   #customers{max-height:180px}
   .legend{display:none}
 }
+/* スマホ用の部品（パソコンでは出さない） */
+.switch,.sheethd,.backdrop,.cust .last{display:none}
+.cust .txt{flex:1;min-width:0;display:flex;flex-direction:column}
+/* スマホ（幅600以下）：案B。顧客は上の1行だけ、押すと下から一覧が出る。タイムラインを広く */
+@media (max-width:600px){
+  .bar{padding:6px 12px}
+  .bar b{display:none}
+  .cols{display:flex;flex-direction:column;gap:0;padding:0}
+  .tlwrap{flex:1;min-height:0;gap:0}
+  .switch{display:flex;align-items:center;gap:8px;margin:10px 12px 4px;padding:10px 12px;border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+  .switch .nm{flex:1;min-width:0;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .switch .chev{color:var(--muted);font-size:12px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
+  .chip{flex-shrink:0}
+  .tl{padding:4px 12px 24px}
+  .ev .sum{-webkit-line-clamp:3}
+  /* 下から出る顧客の一覧 */
+  .clist{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:78%;background:var(--panel);border-radius:16px 16px 0 0;padding:4px 12px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .2s ease-out;visibility:hidden}
+  body.sheet .clist{transform:none;visibility:visible}
+  .backdrop{display:block;position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+  body.sheet .backdrop{opacity:1;pointer-events:auto}
+  .sheethd{display:flex;align-items:center;gap:8px;padding:10px 0 2px;position:relative}
+  .sheethd b{flex:1}
+  .sheethd .grab{position:absolute;left:50%;top:2px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}
+  #customers{max-height:none;border:0;border-radius:0;background:transparent}
+  .cust{padding:12px 4px;align-items:flex-start}
+  .cust .last{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cust.on{box-shadow:inset 3px 0 0 var(--accent);padding-left:10px}
+  .legend{display:block}
+}
+@media (max-width:600px) and (prefers-reduced-motion:reduce){.clist,.backdrop{transition:none}}
 .setup{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--accent-soft);font-size:13px}
