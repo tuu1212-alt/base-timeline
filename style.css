@@ -74,6 +74,8 @@ body{background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMa
 .ev .who{color:var(--muted)}
 .t-ai{color:var(--ai);background:var(--ai-bg)}
 .ev .ttl{font-weight:700;font-size:15px;margin:3px 0 4px}
+.ev .subj{color:var(--muted);font-size:12px;margin:-2px 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ainote{color:var(--muted);font-size:12px;margin:12px 0 0}
 .ev .foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ev .sum{margin:6px 0 0;color:var(--text);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ev .sum.open{display:block}
@@ -133,7 +135,8 @@ body{background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMa
   .tl .ev::before{left:7px;top:34px;bottom:-8px;opacity:.9}
   .tl .ev .dot{top:8px}
   .tl .ev::after{content:"›";position:absolute;right:4px;top:50%;margin-top:-12px;font-size:20px;line-height:24px;color:var(--muted)}
-  .tl .ev .who,.tl .ev .foot,.tl .ev .sum,.tl .ev .att{display:none}
+  .tl .ev .who,.tl .ev .foot,.tl .ev .sum,.tl .ev .att,.tl .ev .subj{display:none}
+  .ev.full .subj{white-space:normal;font-size:13px;margin:0 0 6px}
   .tl .ev .dt{font-size:14px}
   .tl .ev .ttl{font-size:16px;line-height:1.45;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   /* 社内の記録は控えめに */
