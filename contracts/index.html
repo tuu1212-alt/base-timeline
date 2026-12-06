@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>契約管理</title>
+<!-- 契約管理（試作）の Lark Base ダッシュボード画面。神崎作成（Claude が下書き）。
+     このファイルには契約のデータも鍵も入っていない。データは見る人の Lark の権限で、その場で Base から読む。
+     ?demo を付けて開くと、架空の見本データで表示する（試し用）。 -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <b>契約管理</b>
+    <span class="sp"></span>
+    <span class="pill" id="loaded">読み込み中…</span>
+    <button type="button" class="pill btn" id="reload" title="読み込み直す">↻</button>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="数字のまとめ"></section>
+
+  <nav class="tabs" id="tabs" aria-label="画面の切り替え">
+    <button type="button" class="tab on" data-tab="list">満了</button>
+    <button type="button" class="tab" data-tab="money">請求・入金</button>
+  </nav>
+
+  <div class="cols">
+    <aside class="clist" id="pane-list" aria-label="お客様の一覧">
+      <input id="q" type="search" placeholder="お客様・契約名で探す" autocomplete="off">
+      <div class="chips" id="levels"></div>
+      <div id="contracts" role="listbox" aria-label="お客様"></div>
+      <p class="legend">数字＝いちばん近い満了日（CRM の終了日）までの日数。ボタンの数は契約の件数</p>
+    </aside>
+
+    <main class="detail" id="detail" aria-label="お客様の契約">
+      <p class="empty">読み込み中…</p>
+    </main>
+
+    <aside class="money" id="pane-money" aria-label="請求と入金">
+      <div class="card">
+        <div class="hd">請求の予定（今月から6か月）</div>
+        <div id="bars"></div>
+      </div>
+      <div class="card">
+        <div class="hd">入金を確かめたい月</div>
+        <div id="unpaid"></div>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-label="お客様の契約">
+      <div class="sheethd"><span class="grab"></span><b>お客様の契約</b><button type="button" class="pill btn" id="sclose">閉じる</button></div>
+      <div class="sbody" id="sbody"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
