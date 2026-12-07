@@ -160,3 +160,11 @@ body{background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMa
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce){.clist,.backdrop,.dsheet{transition:none}}
 .setup{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--accent-soft);font-size:13px}
+/* 右の欄：次の行動（AI要約）。2026-12-07 「質問する」の案内から差し替え */
+.ask .aitag{margin-left:8px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;color:var(--ai);background:var(--ai-bg)}
+.ask .nxname{font-size:12px;color:var(--muted);margin-bottom:4px}
+.ask .nx{font-size:14px;line-height:1.6;white-space:pre-wrap;margin-bottom:10px}
+.ask .nx.muted{color:var(--muted)}
+.ask .due{font-weight:600;margin-bottom:10px}
+.ask .due:empty,.ask .stat:empty{display:none}
+.ask .stat{font-size:12px;color:var(--muted);padding-top:8px;border-top:1px solid var(--line);white-space:pre-wrap}

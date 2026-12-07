@@ -31,13 +31,15 @@
       <div class="sheethd"><span class="grab"></span><b>詳細</b><button type="button" class="pill btn" id="dclose">閉じる</button></div>
       <div class="dbody" id="dbody"></div>
     </div>
-    <aside class="ask">
-      <div class="hd">質問する（GWork のアシスタント）</div>
+    <aside class="ask" aria-label="次の行動">
+      <div class="hd">次の行動<span class="aitag">AI要約</span></div>
       <div class="body">
-        <p>GWork を開き、「もっと見る」→「顧客進捗アシスタント」で聞いてください。答えには出どころ（原本）が付きます。</p>
-        <p class="ex">例：「<span id="exname">この顧客</span>に先月何を送った？」</p>
-        <p class="ex">例：「14日以上止まっている顧客は？」</p>
-        <p class="note">この画面は見るだけです。記録を直すときもアシスタントに頼んでください。</p>
+        <p class="nxname" id="nxname"></p>
+        <p class="nx" id="nx">—</p>
+        <p class="due" id="nxdue"></p>
+        <p class="stat" id="nxstat"></p>
+        <p class="note">AI がまとめた文です。大事なときは原本で確かめてください。</p>
+        <p class="note">質問は画面右下の ✦（スマート Q&amp;A）から。</p>
       </div>
     </aside>
   </div>
