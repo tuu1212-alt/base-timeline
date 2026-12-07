@@ -168,3 +168,9 @@ body{background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMa
 .ask .due{font-weight:600;margin-bottom:10px}
 .ask .due:empty,.ask .stat:empty{display:none}
 .ask .stat{font-size:12px;color:var(--muted);padding-top:8px;border-top:1px solid var(--line);white-space:pre-wrap}
+/* 右の欄：AI に聞く（2026-12-07） */
+.ask .hd2{border-top:1px solid var(--line)}
+.ask .howto .way{margin-bottom:10px}
+.ask .howto .way b{display:block;font-size:13px}
+.ask .howto .way p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.ask .howto .ex{font-size:12px}
