@@ -83,6 +83,8 @@ body{background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMa
 .linkbtn{border:0;background:none;color:var(--accent);cursor:pointer;padding:0;font:inherit;font-size:13px}
 .muted{color:var(--muted);font-size:12px}
 .att{color:var(--muted);font-size:12px;margin-top:4px}
+.att a.file{word-break:break-all}
+.att a.folder{margin-left:10px;white-space:nowrap}
 .ask{border:1px solid var(--line);border-radius:10px;background:var(--panel);align-self:start}
 .ask .hd{padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700}
 .ask .body{padding:10px 12px;font-size:13px}
