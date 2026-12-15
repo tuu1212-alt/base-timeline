@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>定例会 ToDo</title>
 <!-- 顧客進捗ビュー（Lark Base）の表「定例ToDo」を見るプラグイン画面。神崎作成（Claude が下書き）。
-     このファイルにはデータも鍵も入っていない。データは見る人の Lark の権限で、その場で Base から読む。読むだけ。 -->
+     このファイルにはデータも鍵も入っていない。データは見る人の Lark の権限で、その場で Base から読む。書くのは押したときの「人が変える」「ひとこと」の2列だけ。 -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -49,8 +49,8 @@
         <button type="button" class="alert gray" data-f="candidate">確認待ち<b id="a-candidate">–</b></button>
         <p class="note">押すと、その ToDo だけを人ごとに出します。</p>
       </div>
-      <div class="box"><h3>状態を変えるには</h3>
-        <p class="note">この画面は見るだけです。「済み」「やめた」は GWork の顧客進捗アシスタントに話すか、表「定例ToDo」の列「人が変える」で選んでください。1日3回（9:10・13:10・18:10）に反映されます。</p>
+      <div class="box"><h3>済みにするには</h3>
+        <p class="note">左の四角を押すと「済み」になります（もう一度押すと戻ります）。「やめた」やひとことは、行を押して出る詳細から。押した内容はすぐこの画面に出て、GWork のアシスタントなど全体には 9:10・13:10・18:10 に反映されます。Base を編集できる人だけが変えられます。</p>
       </div>
     </aside>
   </div>
